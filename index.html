@@ -16,6 +16,7 @@
 :root{--felt1:#17755a;--felt2:#083226;--ivory:#f6efdc;--edge:#d9cba4;--jade:#1f8a63;--red:#b5281c;--blue:#1f4e8c;--gold:#f2b632;--ink:#1d2b24;
  --serif:Constantia,Georgia,"Noto Serif","Droid Serif",serif;--kai:"Kaiti SC",STKaiti,KaiTi,"Songti SC","Noto Serif CJK SC",serif}
 body[data-city=bj]{--felt1:#8c2a22;--felt2:#3d0e0b}
+body[data-city=gw]{--felt1:#7a5a2c;--felt2:#2b1e0c}
 body[data-city=cq]{--felt1:#4d2f78;--felt2:#1a0d2e}
 body[data-city=cd]{--felt1:#17755a;--felt2:#083226}
 body[data-city=zj]{--felt1:#2a6781;--felt2:#0d2733}
@@ -113,6 +114,11 @@ summary::-webkit-details-marker{display:none}details[open] summary{display:none}
 .gl{flex:1;height:44px;border-radius:8px;border:2px solid #9fd3ee;background:linear-gradient(135deg,#dff3ff,#b9e0f3);font-size:22px}
 .gl.now{border-color:var(--red);box-shadow:0 0 0 3px #b5281c44}
 .gl.safe{background:#cfe9cf;border-color:var(--jade)}.gl.broke{background:var(--ink);border-color:var(--ink)}
+.tw{display:flex;gap:8px;width:100%}
+.tw button{flex:1;height:96px;border-radius:10px 10px 4px 4px;border:2px solid var(--ink);background:#d9cba4;color:var(--ink);font-size:30px;font-weight:700}
+.tw button.lit{background:var(--gold);box-shadow:0 0 22px 6px var(--gold);color:var(--red)}
+.hz .mjt{position:relative;line-height:1;padding-top:12px;font-size:50px}.mjt small{display:block;font-size:30px;color:var(--blue)}
+.mjt i{position:absolute;left:8px;top:6px;font:700 17px var(--serif);color:var(--ink)}.arr{align-self:center;font-size:26px}
 .step{display:flex;align-items:center;justify-content:center;gap:18px;font-size:30px;font-weight:700}
 .step button{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fffaf0;font-size:28px}
 .faces{display:flex;gap:6px;justify-content:center}
@@ -177,6 +183,48 @@ bj:[
 "W|Jasmine tea on the house. {a} and {b} drink a glass of water.",
 "W|A quiet moment at the Temple of Heaven. Water for everyone, then on we go.",
 "B|The emperor pours. {a} chooses: a tiny sip of the strongest thing on the table, or {l} of your own drink. Everyone shouts 'gānbēi!'."
+],
+gw:[
+"D|{a} counted the steps to the first watchtower and gave up at 300. Drink {s}.",
+"D|{a} wore brand-new sneakers on the Wall. Drink {m} for the blisters.",
+"D|{a} took the cable car up and told everyone it was a hike. Drink {s}.",
+"D|{a}, name 3 things you'd pack for the Wall in 5 seconds. Fail and you drink {m}.",
+"D|A gust of wind took {a}'s hat over the battlements. Drink {s} in its memory.",
+"D|{a} asked 'are we there yet?' at tower two. Drink {s}.",
+"G|{a} reached the top tower first. Hand out {m}.",
+"G|{a} carried everyone's water up the Wall. Hand out {l} as payback.",
+"G|{a} is the watchman tonight. Point at an intruder: they drink {m}.",
+"G|{a} took the group photo where everyone looks good. Give {s} to two players.",
+"G|{a} raced down on the toboggan without braking. Give {m} to the slowest player at the table.",
+"R|Battlements: all glasses stand in one neat row on the table. Glass out of line? Drink {s}.",
+"R|Steep section: you only drink with your left hand. Caught with the right? Drink {s}.",
+"R|Guard duty: nobody says the word 'wall'. Whoever slips drinks {s}.",
+"R|Smoke signals: no pointing with fingers, use your elbow. Caught pointing? Drink {s}.",
+"U|{a} and {b}: hold your glass out at arm's length like a watchtower torch. First arm to drop drinks {m}.",
+"U|{a} and {b}: take turns naming something built of stone. First repeat or long pause drinks {m}.",
+"U|{a} and {b}: rock paper scissors for the last seat in the cable car. Loser drinks {s}.",
+"U|{a} and {b}: salute each other like wall guards and hold it. First to laugh or drop the salute drinks {m}.",
+"A|Beacon fire! Starting with {a}, raise your glasses one after another around the table, as fast as you can. The slowest link drinks {s}.",
+"A|Everyone who complained about stairs on this trip drinks {s}.",
+"A|Group photo on the Wall: on three, everyone strikes a pose. {a} picks the worst pose, who drinks {s}.",
+"A|Who would give up first on a long climb? On three, everyone points. Most fingers drinks {m}.",
+"A|The Wall is long. Everyone drinks {s}, one after another, in sitting order.",
+"Q|Which section of the Great Wall near Beijing gets the most visitors?|Badaling.",
+"Q|Most of the Wall you can visit near Beijing was built under which dynasty?|The Ming dynasty (1368–1644).",
+"Q|How did guards on the Wall warn each other that enemies were coming?|Smoke signals by day and fire by night, from tower to tower.",
+"Q|True or false: sticky rice was used in the mortar of the Wall.|True. Ming builders mixed sticky rice soup into the lime mortar.",
+"Q|At the Mutianyu section there is an unusual way to get back down. What is it?|A toboggan slide.",
+"Q|Which emperor first joined older walls into one Great Wall, around 220 BC?|Qin Shi Huang, the first emperor of China.",
+"M|山 · shān|Mountain.",
+"M|加油 · jiāyóu|Come on, you can do it! Literally: 'add oil'.",
+"M|好汉 · hǎohàn|A true hero. The saying goes: whoever has not climbed the Great Wall is no true hero.",
+"M|累死了 · lèi sǐ le|I'm dead tired.",
+"W|Halfway up. Everyone takes a few sips of water.",
+"W|{a} shares the last water bottle with {b}. Both drink water.",
+"W|Rest at the watchtower. Water for everyone, and enjoy the view.",
+"W|No shade on the Wall. {a} drinks a glass of water, no penalty.",
+"W|The vendor at the top sells water at triple the price. Worth it. Water for everyone!",
+"B|The top tower at last. {a} chooses: a tiny sip of the strongest thing on the table, or {l} of your own drink. Everyone shouts 'jiāyóu!'."
 ],
 cq:[
 "D|{a} ordered 'a little bit spicy'. That doesn't exist in Chongqing. Drink {m}.",
@@ -306,11 +354,12 @@ zj:[
 ]};
 // type: [label, engraved character, colour class]
 const TYPES={D:['Drink','饮','','You drink'],G:['Hand out','送','g','You make others drink'],R:['Rule','令','','New rule for the whole table'],U:['Duel','斗','b','Two players, one loser'],A:['Everyone','众','g','The whole table plays'],Q:['Quiz','问','b','Answer out loud'],M:['Mandarin','说','b','Say it out loud'],W:['Water','水','b','No alcohol this turn'],B:['Baijiu boss','龙','','The big one']};
-const ORDER=['bj','cq','cd','zj'];
+const ORDER=['bj','gw','cq','cd','zj'];
 const CITY={
 bj:{n:'Beijing',zh:'北京',sub:'Emperors, walls and Peking duck',g:'The Emperor',play:keizer,t:['Emperor of the night','Wall builder','Peking duck','Hutong wanderer']},
+gw:{n:'Great Wall',the:'the ',zh:'长城',sub:'Watchtowers, steps and more steps',g:'Beacon towers',play:beacon,t:['Wall conqueror','Tower guard','Cable car hero','Last one up']},
 cq:{n:'Chongqing',zh:'重庆',sub:'Hotpot, fog and neon',g:'Hotpot roulette',play:hotpot,t:['Hotpot king','Fog ghost','Mala victim','Stair climber']},
-cd:{n:'Chengdu',zh:'成都',sub:'Pandas, masks and teahouses',g:'Biàn Liǎn',play:bianlian,t:['Head panda','Master of masks','Teahouse napper','Tea master']},
+cd:{n:'Chengdu',zh:'成都',sub:'Pandas, mahjong and teahouses',g:'Teahouse mahjong',play:mahjong,t:['Head panda','Mahjong shark','Teahouse napper','Tea master']},
 zj:{n:'Zhangjiajie',zh:'张家界',sub:'Floating peaks and glass bridges',g:'The Glass Bridge',play:bridge,t:['Mountain king','Friend of monkeys','Hero of heights','Cloud walker']}};
 const SIP={s:[1,2,3],m:[2,3,4],l:[3,4,6]};
 const per=()=>S.len==8?8:15;
@@ -347,7 +396,7 @@ document.addEventListener('visibilitychange',()=>{if(wl&&document.visibilityStat
 function home(){setCity('');
  show(`<div class="hz"><div class="tile">干</div><div class="tile">杯</div></div>
  <div class="word">${[...'GANBEI'].map(c=>`<div class="tile">${c}</div>`).join('')}</div>
- <p class="sub">Four cities, one table</p>
+ <p class="sub">Five stops, one table</p>
  <div class="seat">${S.players.map((p,i)=>`<span class="tile">${esc(p)}<button onclick="rm(${i})" aria-label="Remove ${esc(p)}">✕</button></span>`).join('')||'<em>Add at least 2 players</em>'}</div>
  <form onsubmit="add(event)"><input id="nm" type="text" maxlength="14" placeholder="Player name" autocomplete="off" enterkeyhint="done"><button class="tile" aria-label="Add player">＋</button></form>
  <div class="lvl">${['Easy','Normal','Ganbei'].map((l,i)=>`<button class="tile ${S.lvl==i?'on':''}" onclick="S.lvl=${i};save();home()"><b>${'●'.repeat(i+1)}</b>${l}</button>`).join('')}</div>
@@ -411,10 +460,10 @@ function confetti(){return `<div class="conf">${Array.from({length:22},()=>`<i s
 function cityEnd(){const c=CITY[G.k];if(!S.done.includes(G.k)){S.done.push(G.k);save()}
  const ps=shuffle(S.players),nx=ORDER[ORDER.indexOf(G.k)+1],fin=G.route&&!nx;
  show(confetti()+hdr(`${c.n} ${c.zh}`,'Done')+`<div class="tile card c"><div class="han">${fin?'干杯':c.zh}</div>
- <h2>${fin?'Trip complete!':'You survived '+c.n+'!'}</h2>
+ <h2>${fin?'Trip complete!':'You survived '+(c.the||'')+c.n+'!'}</h2>
  <div class="list">${c.t.slice(0,ps.length).map((t,i)=>`<div><span>${t}</span>${nm(ps[i])}</div>`).join('')}</div>
- <p class="note">${fin?'Four cities, one table. One last gānbēi, all together!':'Title holders toast together.'}</p></div>
- ${G.route&&nx?`<button class="btn" id="train" onclick="startCity('${nx}',1)">Train to ${CITY[nx].n}</button>`:''}
+ <p class="note">${fin?'Five stops, one table. One last gānbēi, all together!':'Title holders toast together.'}</p></div>
+ ${G.route&&nx?`<button class="btn" id="train" onclick="startCity('${nx}',1)">Onward to ${CITY[nx].the||''}${CITY[nx].n}</button>`:''}
  <button class="btn2" id="back" onclick="hub()">Back to the route</button>`)}
 
 // ---------- minigame Beijing: the Emperor
@@ -442,20 +491,40 @@ function spin(){const i=rnd(6),b=$('#go');b.disabled=true;
   $('#res').className='';$('#res').innerHTML=i?`${'🌶️'.repeat(i)}<br>${p} drinks <b>${sips(heat(i))}</b>.`:`清汤, clear broth. ${p} stays cool and hands out <b>${sip('s')}</b>.`;
   G.hp++;b.disabled=false;const more=G.hp<S.players.length;b.textContent=more?'Next player':'The pot is empty';b.onclick=more?hotTurn:cityEnd},3100)}
 
-// ---------- minigame Chengdu: bian lian
-const EMO=['in love','terrified','insanely jealous','proud as an emperor','sick from the hotpot','caught red-handed','sleepy as a panda','furious','hopelessly lost','just won the lottery','trying not to laugh','deeply offended','ate too much Sichuan pepper','bored in line','just saw a baby panda'];
-function bianlian(){G.ps=rot();G.bl=0;G.emo=shuffle(EMO);blTurn()}
+// ---------- minigame Great Wall: beacon towers (repeat the signal)
+const lit=i=>{const e=$('#t'+i);if(!e)return;e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),380)};
+function beacon(){G.ps=rot();G.bc={p:0};bcTurn()}
+function bcTurn(){const b=G.bc,p=G.ps[b.p];b.seq=Array.from({length:3+S.lvl},()=>rnd(4));b.i=-1;
+ show(hdr('Beacon towers',`${b.p+1} of ${S.players.length}`)+`<div class="tile card c"><div class="k"><span>烽</span>${esc(p)} guards the Wall</div>
+ <p class="note">Enemies on the horizon! Watch the ${b.seq.length} beacon fires, then light the towers in the same order.</p>
+ <div class="tw">${[0,1,2,3].map(i=>`<button id="t${i}" onclick="bcTap(${i})" aria-label="Tower ${i+1}">${i+1}</button>`).join('')}</div>
+ <p id="res" class="note">Tap “Show the signal” when ${esc(p)} is watching.</p></div>
+ <button class="btn" id="go" onclick="bcShow()">Show the signal</button>`)}
+function bcShow(){const b=G.bc;$('#go').disabled=true;$('#res').textContent='Watch…';
+ b.seq.forEach((x,n)=>setTimeout(()=>lit(x),500+n*650));
+ setTimeout(()=>{if(!$('#res')||G.bc!=b)return;b.i=0;$('#res').textContent='Now light the towers in the same order.'},500+b.seq.length*650)}
+function bcTap(i){const b=G.bc;if(b.i<0)return;lit(i);const ok=b.seq[b.i]==i;if(ok&&++b.i<b.seq.length)return;
+ b.i=-1;buzz(ok?60:[120,50,120]);const p=nm(G.ps[b.p]);b.p++;const more=b.p<S.players.length,g=$('#go');
+ $('#res').className='';$('#res').innerHTML=ok?`The signal got through! ${p} hands out <b class="sp">${sip('m')}</b>.`:`Wrong tower. The signal is lost and ${p} drinks <b class="sp">${sip('s')}</b>.`;
+ g.disabled=false;g.textContent=more?'Next guard':'The Wall holds';g.onclick=more?bcTurn:cityEnd}
+
+// ---------- minigame Chengdu: teahouse mahjong (higher or lower)
+const mjt=n=>`<div class="tile mjt"><i>${n}</i>${'一二三四五六七八九'[n-1]}<small>万</small></div>`;
+function mahjong(){G.ps=rot();G.mj={p:0};mjNew()}
+function mjNew(){Object.assign(G.mj,{cur:rnd(9)+1,old:0,n:0,end:0,msg:'Tiles run from 1 to 9. Will the next one be higher or lower? Three right in a row wins.'});mjDraw()}
+function mjDraw(){const m=G.mj,p=G.ps[m.p];
+ show(hdr('Teahouse mahjong',`${m.p+1} of ${S.players.length}`)+`<div class="tile card c ${m.old?'still':''}"><div class="k g"><span>麻</span>${esc(p)} draws a tile</div>
+ <div class="hz" style="margin:0">${m.old?mjt(m.old)+'<b class="arr">→</b>':''}${mjt(m.cur)}</div>
+ <p class="${m.old?'':'note'}">${m.msg}</p>${m.end?'':`<p class="note">Right so far: ${m.n} of 3</p>`}</div>
+ ${m.end?`<button class="btn" id="ok" onclick="mjNext()">${m.p+1<S.players.length?'Next player':'Close the teahouse'}</button>`
+ :`<div class="row"><button class="btn" id="lo" style="background:var(--blue);box-shadow:0 5px 0 #12305a" onclick="mjGuess(0)">▼ Lower</button><button class="btn" id="hi" onclick="mjGuess(1)">▲ Higher</button></div>`}`)}
+function mjGuess(hi){if(fast())return;const m=G.mj,p=nm(G.ps[m.p]),x=rnd(9)+1;m.old=m.cur;m.cur=x;
+ if(x==m.old){buzz(60);m.msg=`A pair! Everyone drinks <b class="sp">${sip('s')}</b>. ${p} guesses again.`}
+ else if((x>m.old)==!!hi){buzz(40);if(++m.n==3){m.end=1;m.msg=`Three in a row! ${p} wins the hand and hands out <b class="sp">${sip('m')}</b>.`}else m.msg='Correct! Again: higher or lower?'}
+ else{m.end=1;buzz([120,50,120]);m.msg=`Wrong! ${p} drinks <b class="sp">${sip('s')}</b>.`}
+ mjDraw()}
+function mjNext(){if(fast())return;const m=G.mj;m.p++;m.p<S.players.length?mjNew():cityEnd()}
 const PEEK=`onpointerdown="this.classList.add('on')" onpointerup="this.classList.remove('on')" onpointerleave="this.classList.remove('on')" onpointercancel="this.classList.remove('on')" oncontextmenu="return false"`;
-function blTurn(){const p=G.ps[G.bl];
- show(hdr('Biàn Liǎn',`${G.bl+1} of ${S.players.length}`)+`<div class="tile card"><div class="k b"><span>脸</span>Pass the phone to ${esc(p)}</div>
- <p class="note">Only ${esc(p)} looks. Act out the emotion with your face only, no sound.</p>
- <div class="peek" ${PEEK}><span class="hid">Hold to see your emotion</span><span class="shw" style="font-size:24px;letter-spacing:0">${G.emo[G.bl%G.emo.length]}</span></div>
- <p class="note">The table gets 3 guesses.</p></div>
- <div class="row"><button class="btn2" id="no" onclick="blRes(0)">Not guessed</button><button class="btn" id="yes" onclick="blRes(1)">Guessed it</button></div>`)}
-function blRes(ok){if(fast())return;const p=G.ps[G.bl],e=G.emo[G.bl%G.emo.length];buzz(60);G.bl++;const more=G.bl<S.players.length;
- show(hdr('Biàn Liǎn','')+`<div class="tile card c"><div class="han">${ok?'好':'哎'}</div><p>It was: <b>${e}</b></p>
- <p>${ok?`Master of masks! ${nm(p)} hands out <b>${sip('m')}</b>.`:`Nobody got it. ${nm(p)} drinks <b>${sip('m')}</b>.`}</p></div>
- <button class="btn" id="ok" onclick="${more?'blTurn()':'cityEnd()'}">${more?'Next mask':'Curtain falls'}</button>`)}
 
 // ---------- minigame Zhangjiajie: the glass bridge
 const STEPS=6;

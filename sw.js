@@ -1,5 +1,5 @@
 // Offline: cache everything once, then serve from cache. Bump C to ship a new version.
-const C = 'ganbei-v4';
+const C = 'ganbei-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
