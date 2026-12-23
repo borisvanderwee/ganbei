@@ -160,7 +160,7 @@ bj:[
 "R|Before every sip you say 'gānbēi!'. Forgot? One more sip.",
 "U|{a} and {b}: staring contest, like the two stone lions at the gate. First to blink or laugh drinks {m}.",
 "U|{a} and {b}: rock paper scissors, best of three. Loser drinks {m}.",
-"U|{a} and {b}: take turns naming a Chinese city. First repeat or long pause drinks {m}.",
+"U|{a} and {b}: take turns naming a Chinese city. First repeat, or no answer within 20 seconds, drinks {m}.",
 "U|{a} and {b}: thumb war for the dragon throne. Loser drinks {s}.",
 "A|Build the Wall! On three, everyone slams a fist onto the pile in the middle. The fist on top was last and drinks {s}.",
 "A|Three toasts, one table: 'gānbēi!', 'proost!' and 'một, hai, ba, dzô!'. Everyone drinks {s}.",
@@ -201,7 +201,7 @@ gw:[
 "R|Guard duty: nobody says the word 'wall'. Whoever slips drinks {s}.",
 "R|Smoke signals: no pointing with fingers, use your elbow. Caught pointing? Drink {s}.",
 "U|{a} and {b}: hold your glass out at arm's length like a watchtower torch. First arm to drop drinks {m}.",
-"U|{a} and {b}: take turns naming something built of stone. First repeat or long pause drinks {m}.",
+"U|{a} and {b}: take turns naming something built of stone. First repeat, or no answer within 20 seconds, drinks {m}.",
 "U|{a} and {b}: rock paper scissors for the last seat in the cable car. Loser drinks {s}.",
 "U|{a} and {b}: salute each other like wall guards and hold it. First to laugh or drop the salute drinks {m}.",
 "A|Beacon fire! Starting with {a}, raise your glasses one after another around the table, as fast as you can. The slowest link drinks {s}.",
@@ -285,7 +285,7 @@ cd:[
 "R|Mask rule: whoever laughs hides their face behind their hand. Forgot: {s}.",
 "R|Bamboo rule: everyone drinks with their pinky up. Forgot: {s}.",
 "U|{a} and {b}: who keeps a straight face longest while the rest pull silly faces? Loser drinks {m}.",
-"U|{a} and {b}: take turns naming a black-and-white animal. First repeat or long pause drinks {m}.",
+"U|{a} and {b}: take turns naming a black-and-white animal. First repeat, or no answer within 20 seconds, drinks {m}.",
 "U|{a} and {b}: count down together and hold up 1 to 5 fingers. The lower number drinks the difference in sips. Same number? Both drink 1 sip.",
 "U|{a} and {b}: who can take the slowest sip? The table is the jury. Loser drinks another {s}.",
 "A|Panda alert! Last one with both hands on their head as ears drinks {m}.",
@@ -353,14 +353,24 @@ zj:[
 "B|The mountain spirit demands an offering. {a} chooses: a tiny sip of the strongest thing on the table, or {l} of your own drink. Everyone else makes monkey noises."
 ]};
 // type: [label, engraved character, colour class]
-const TYPES={D:['Drink','饮','','You drink'],G:['Hand out','送','g','You make others drink'],R:['Rule','令','','New rule for the whole table'],U:['Duel','斗','b','Two players, one loser'],A:['Everyone','众','g','The whole table plays'],Q:['Quiz','问','b','Answer out loud'],M:['Mandarin','说','b','Say it out loud'],W:['Water','水','b','No alcohol this turn'],B:['Baijiu boss','龙','','The big one']};
-const ORDER=['bj','gw','cq','cd','zj'];
+const TYPES={D:['Drink','饮','','You drink'],G:['Hand out','送','g','You make others drink'],R:['Rule','令','','New rule for the whole table'],U:['Duel','斗','b','Two players, one loser'],A:['Everyone','众','g','The whole table plays'],Q:['Quiz','问','b','Answer out loud'],M:['Mandarin','说','b','Say it out loud'],W:['Water','水','b','No alcohol this turn'],B:['Baijiu boss','龙','','The big one'],N:['New Year','年','','Chongqing rings in the new year']};
+const ORDER=['bj','gw','cq','zj','cd'];
 const CITY={
 bj:{n:'Beijing',zh:'北京',sub:'Emperors, walls and Peking duck',g:'The Emperor',play:keizer,t:['Emperor of the night','Wall builder','Peking duck','Hutong wanderer']},
 gw:{n:'Great Wall',the:'the ',zh:'长城',sub:'Watchtowers, steps and more steps',g:'Beacon towers',play:beacon,t:['Wall conqueror','Tower guard','Cable car hero','Last one up']},
-cq:{n:'Chongqing',zh:'重庆',sub:'Hotpot, fog and neon',g:'Hotpot roulette',play:hotpot,t:['Hotpot king','Fog ghost','Mala victim','Stair climber']},
+cq:{n:'Chongqing',zh:'重庆',sub:'Hotpot, fog and New Year\'s Eve',g:'Hotpot roulette',play:hotpot,t:['Hotpot king','Fog ghost','Mala victim','Stair climber']},
 cd:{n:'Chengdu',zh:'成都',sub:'Pandas, mahjong and teahouses',g:'Teahouse mahjong',play:mahjong,t:['Head panda','Mahjong shark','Teahouse napper','Tea master']},
 zj:{n:'Zhangjiajie',zh:'张家界',sub:'Floating peaks and glass bridges',g:'The Glass Bridge',play:bridge,t:['Mountain king','Friend of monkeys','Hero of heights','Cloud walker']}};
+const NY=[
+"N|New Year's toast: {a} gives a one-line speech about the past year. Everyone drinks {s} to it.",
+"N|Resolution round: everyone names one New Year's resolution. {a} picks the least believable one, who drinks {m}.",
+"N|Countdown! Start the timer and count down from 10 together. At zero everyone shouts 'Xīnnián kuàilè!' (Happy New Year) and drinks {s}.",
+"N|{a}, what was the best moment of this trip so far? Everyone who was there drinks {s}.",
+"N|Red envelope 红包: lucky money for the new year. {a} hands out {l}, split any way you like.",
+"N|{a} names one thing to leave behind in the old year. The table toasts to that: everyone drinks {s}.",
+"N|New Year's kiss, table edition: {a} clinks glasses with every single player, eye contact required. Whoever looks away drinks {s}.",
+"N|Fireworks over the Yangtze: on three, everyone makes their best firework sound. {a} picks the saddest rocket, who drinks {m}."
+];
 const SIP={s:[1,2,3],m:[2,3,4],l:[3,4,6]};
 const per=()=>S.len==8?8:15;
 
@@ -383,8 +393,8 @@ function fill(t,p){const o=shuffle(S.players.filter(x=>x!=p))[0]||p;
  return esc(t).replace(/\{(\w)\}/g,(m,k)=>k=='a'?nm(p):k=='b'?nm(o):SIP[k]?`<b class="sp">${sip(k)}</b>`:m)}
 let shown=0;function show(h){$('#app').innerHTML=h;window.scrollTo(0,0);shown=Date.now()}
 const fast=()=>Date.now()-shown<350;   // swallow accidental double taps
-function count(b,n,end){if(b.classList.contains('run'))return;b.classList.add('run');b.textContent=n;
- const iv=setInterval(()=>{if(!b.isConnected)return clearInterval(iv);n--;if(n>0){b.textContent=n;buzz(30)}else{clearInterval(iv);b.textContent=end;buzz([200,80,200]);setTimeout(()=>b.isConnected&&b.classList.remove('run'),1200)}},1000)}
+function count(b,n,end,re){if(b.classList.contains('run')&&!re)return;clearInterval(b._iv);b.classList.add('run');b.textContent=n;
+ const iv=b._iv=setInterval(()=>{if(!b.isConnected)return clearInterval(iv);n--;if(n>0){b.textContent=n;buzz(30)}else{clearInterval(iv);b.textContent=end;buzz([200,80,200]);setTimeout(()=>b.isConnected&&b.classList.remove('run'),1200)}},1000)}
 function setCity(k){document.body.dataset.city=k||''}
 const hdr=(t,r,back)=>`<div class="top"><b>${t}</b><span>${r||''}</span>${back?'<button id="prev" onclick="prev()" aria-label="Previous tile">↩\uFE0E</button>':''}<button onclick="quit()" aria-label="Quit">✕</button></div>`;
 const kk=(t)=>`<div class="k ${TYPES[t][2]}"><span>${TYPES[t][1]}</span><div>${TYPES[t][0]}<small>${TYPES[t][3]}</small></div></div>`;
@@ -415,7 +425,7 @@ function hub(){setCity('');
  ${g?`<button class="btn" id="resume" onclick="resume()">Continue ${CITY[g.k].n}, tile ${g.i+1}</button>`:''}
  ${ORDER.map(k=>`<button class="tile city" onclick="startCity('${k}')"><span class="c1">${CITY[k].zh[0]}</span><span><b>${CITY[k].n} ${CITY[k].zh}</b><small>${CITY[k].sub}</small><small>Minigame: ${CITY[k].g}</small></span>${S.done.includes(k)?'<span class="ok">✓</span>':''}</button>`).join('')}
  <button class="btn" id="route" style="margin-top:6px" onclick="startCity('bj',1)">Play the whole route</button>
- <div class="row"><button class="btn2" id="how" onclick="how()">How to play</button><button class="btn2" id="dice" onclick="diceIntro()">Liar's dice 吹牛</button></div>
+ <div class="row"><button class="btn2" id="how" onclick="how()">How to play</button><button class="btn2" id="dice" onclick="diceIntro()">Bonus: liar's dice</button></div>
  ${S.done.length||S.decree?`<button class="btn2" style="padding:9px;font-size:15px" onclick="if(confirm('Clear all checkmarks and the decree?')){S.done=[];S.decree='';S.g=null;save();hub()}">Start a new trip</button>`:''}
  <p class="foot">${S.na?'Alcohol-free mode is on. ':''}${S.players.length} players, ${['easy','normal','ganbei'][S.lvl]}</p>`)}
 
@@ -429,6 +439,7 @@ function how(){show(`<div class="top"><b>How to play</b><button onclick="hub()" 
 function draw(k){const n=per(),d=DECKS[k],by=t=>shuffle(d.filter(c=>c[0]==t));
  let rest=shuffle(d.filter(c=>c[0]!='W'&&c[0]!='B')).slice(0,n-2);
  if(Math.random()<.5)rest[rnd(rest.length)]=by('B')[0];           // the boss is rare
+ if(k=='cq'){const ny=shuffle(NY);let j=0;for(let i=0;j<(n>8?3:2);i++)if(rest[i][0]!='B')rest[i]=ny[j++];rest=shuffle(rest)}   // New Year's Eve is in Chongqing
  const w=by('W');rest.splice(Math.floor(n/3),0,w[0]);rest.splice(Math.floor(2*n/3),0,w[1]);return rest}
 function startCity(k,route){G={k,route:!!route,deck:draw(k),i:0,rule:''};setCity(k);card()}
 function resume(){G=S.g;turn=G.turn||0;setCity(G.k);card()}
@@ -442,6 +453,8 @@ function card(){let [t,txt,ans]=G.deck[G.i].split('|');if(t=='B'&&S.na)txt='{a} 
  const old=G.rule;G.old=old;if(t=='R')G.rule=body.replace(/<\/?p>/g,'');
  if(/5 seconds/.test(txt))extra+=`<button class="tm" onclick="count(this,5,'Time!')">Start 5 second timer</button>`;
  if(/On three|count down together/i.test(txt))extra+=`<button class="tm" onclick="count(this,3,'Go!')">Count 3, 2, 1</button>`;
+ if(/from 10 together/.test(txt))extra+=`<button class="tm" onclick="count(this,10,'新年快乐!')">Start the countdown</button>`;
+ if(/take turns naming/.test(txt))extra+=`<button class="tm" onclick="count(this,20,'Time! Drink',1)">Start 20 second timer</button><p class="note">Tap the timer again after every answer: 20 seconds each.</p>`;
  G.turn=turn;S.g=G;save();
  if(t=='D'||t=='B')buzz(t=='B'?[80,60,160]:60);
  show(hdr(`${CITY[G.k].n} ${CITY[G.k].zh}`,`${G.i+1} / ${G.deck.length}`,G.i>0)+
@@ -511,7 +524,7 @@ function bcTap(i){const b=G.bc;if(b.i<0)return;lit(i);const ok=b.seq[b.i]==i;if(
 // ---------- minigame Chengdu: teahouse mahjong (higher or lower)
 const mjt=n=>`<div class="tile mjt"><i>${n}</i>${'一二三四五六七八九'[n-1]}<small>万</small></div>`;
 function mahjong(){G.ps=rot();G.mj={p:0};mjNew()}
-function mjNew(){Object.assign(G.mj,{cur:rnd(9)+1,old:0,n:0,end:0,msg:'Tiles run from 1 to 9. Will the next one be higher or lower? Three right in a row wins.'});mjDraw()}
+function mjNew(){Object.assign(G.mj,{cur:rnd(9)+1,old:0,n:0,end:0,msg:'Tiles run from 1 to 9. Will the next one be higher or lower? You stay until you get three right in a row. Wrong: drink the difference between the two tiles.'});mjDraw()}
 function mjDraw(){const m=G.mj,p=G.ps[m.p];
  show(hdr('Teahouse mahjong',`${m.p+1} of ${S.players.length}`)+`<div class="tile card c ${m.old?'still':''}"><div class="k g"><span>麻</span>${esc(p)} draws a tile</div>
  <div class="hz" style="margin:0">${m.old?mjt(m.old)+'<b class="arr">→</b>':''}${mjt(m.cur)}</div>
@@ -521,7 +534,7 @@ function mjDraw(){const m=G.mj,p=G.ps[m.p];
 function mjGuess(hi){if(fast())return;const m=G.mj,p=nm(G.ps[m.p]),x=rnd(9)+1;m.old=m.cur;m.cur=x;
  if(x==m.old){buzz(60);m.msg=`A pair! Everyone drinks <b class="sp">${sip('s')}</b>. ${p} guesses again.`}
  else if((x>m.old)==!!hi){buzz(40);if(++m.n==3){m.end=1;m.msg=`Three in a row! ${p} wins the hand and hands out <b class="sp">${sip('m')}</b>.`}else m.msg='Correct! Again: higher or lower?'}
- else{m.end=1;buzz([120,50,120]);m.msg=`Wrong! ${p} drinks <b class="sp">${sip('s')}</b>.`}
+ else{m.n=0;buzz([120,50,120]);m.msg=`Wrong! ${m.old} to ${x}: ${p} drinks <b class="sp">${sips(Math.abs(x-m.old))}</b>. Back to zero: higher or lower?`}
  mjDraw()}
 function mjNext(){if(fast())return;const m=G.mj;m.p++;m.p<S.players.length?mjNew():cityEnd()}
 const PEEK=`onpointerdown="this.classList.add('on')" onpointerup="this.classList.remove('on')" onpointerleave="this.classList.remove('on')" onpointercancel="this.classList.remove('on')" oncontextmenu="return false"`;
@@ -555,7 +568,7 @@ function brNext(){if(fast())return;const b=G.br;b.res.push([G.ps[b.p],b.falls]);
 // ---------- bonus: Chuī Niú (liar's dice)
 let D;const die=v=>String.fromCharCode(0x267F+v);
 function diceIntro(){setCity('');G={};
- show(hdr('Chuī Niú 吹牛','')+`<div class="tile card" style="font-size:18px"><div class="k"><span>牛</span>Liar's dice</div>
+ show(hdr('Chuī Niú 吹牛','')+`<div class="tile card" style="font-size:18px"><div class="k"><span>牛</span><div>Liar's dice<small>Optional bonus game, not part of the route</small></div></div>
  <p>Everyone has 5 secret dice. In turn you bid how many dice of one number are on the table <b>across all players</b>, for example “four fives”.</p>
  <p>Every bid must be higher: more dice, or the same number of dice of a higher face. <b>Ones are wild</b> and count as any number.</p>
  <p>Don't believe it? Call “Liar!”. Whoever is wrong drinks ${sip('m')}.</p></div>
@@ -591,6 +604,7 @@ function diceCall(){if(fast())return;const b=D.bid,n=D.d.flat().filter(v=>v==b.f
   d.forEach(c=>{const[t,x,a]=c.split('|');A(TYPES[t]&&x,k+' empty card '+c);A(!/[{}]/.test(fill(x,'Aa')),k+' placeholder '+c);
    A((t=='Q'||t=='M')==!!a,k+' answer '+c);A(t!='M'||x.includes(' · '),k+' mandarin '+c)});
   const h=draw(k);A(h.length==per()&&h.filter(c=>c[0]=='W').length==2&&new Set(h).size==per(),k+' draw')}
+ A(NY.length>=3,'ny count');NY.forEach(c=>{const[t,x]=c.split('|');A(t=='N'&&x&&!/[{}]/.test(fill(x,'Aa')),'ny '+c)});
  S.players=sv;console.log('selftest '+(ok?'ok':'FAILED'));window.SELFTEST=ok})();
 
 if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
