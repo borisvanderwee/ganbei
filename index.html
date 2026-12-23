@@ -137,17 +137,17 @@ summary::-webkit-details-marker{display:none}details[open] summary{display:none}
 // ---------- cards: "TYPE|text|answer" · {a}=player whose turn it is, {b}=another player, {s}{m}{l}=sips by intensity
 const DECKS={
 bj:[
-"D|{a}, you're in line for the Forbidden City and forgot your passport. Drink {s}.",
-"D|{a} tried to haggle at the Silk Market and still paid double. Drink {m}.",
-"D|Smog alert! {a} can't see a thing. Close your eyes and drink {s}.",
+"D|{a}, do you have your passport on you right now? Show it and hand out {s}. No passport: drink {s}.",
+"D|{a}, have you haggled for anything on this trip? Yes: hand out {m}. No: drink {m}.",
+"D|{a}, close your eyes and take {s} blind, like Beijing on a smoggy day.",
 "D|{a}, name 3 Chinese dishes in 5 seconds. Fail and you drink {m}.",
-"D|{a} ate a scorpion on a stick at the night market. Wash it down with {s}.",
-"D|The emperor is not impressed by {a}. Bow deeply and drink {s}.",
-"G|{a} climbed the Great Wall without complaining. Hand out {m}.",
-"G|{a} carves the Peking duck. Share {l} around the table, slice by slice.",
-"G|{a} is today's tour guide with the little flag. Pick someone to drink {m}.",
-"G|{a} found the cheapest taxi in Beijing. Give {s} to whoever spent the most money today.",
-"G|Imperial gesture: {a} gives {s} to the player on the left and the player on the right.",
+"D|{a}, what is the strangest thing you ate on this trip? Tell the table, then drink {s}.",
+"D|{a}, bow to every player as if they were the emperor, then drink {s}.",
+"G|{a}, have you walked on the Great Wall yet? Yes: hand out {m}. Not yet: drink {s}.",
+"G|{a}, share out {l} around the table any way you like, like slices of Peking duck.",
+"G|{a} is the tour guide this round. Point at one player: they drink {m}.",
+"G|{a}, give {s} to whoever spent the most money today.",
+"G|{a} gives {s} to the player on the left and {s} to the player on the right.",
 "R|Imperial decree: nobody says 'yes' or 'no'. Whoever slips drinks {s}.",
 "R|Court manners: never top up your own glass. Caught? Drink {s}.",
 "R|Wall guard: whoever picks up their phone (except for this game) drinks {s}.",
@@ -172,23 +172,23 @@ bj:[
 "M|长城 · Chángchéng|The Great Wall, literally 'long wall'.",
 "M|谢谢 · xièxie|Thank you.",
 "W|Tea break in the hutong. Everyone takes a few sips of water.",
-"W|{a} buys a bottle of water at the stall. Drink water, no penalty.",
+"W|{a} takes a few sips of water. No penalty.",
 "W|It's 35°C (95°F) on the square. Water for everyone!",
 "W|Jasmine tea on the house. {a} and {b} drink a glass of water.",
 "W|A quiet moment at the Temple of Heaven. Water for everyone, then on we go.",
 "B|The emperor pours. {a} chooses: a tiny sip of the strongest thing on the table, or {l} of your own drink. Everyone shouts 'gānbēi!'."
 ],
 cq:[
-"D|{a} ordered 'a little bit spicy'. That doesn't exist in Chongqing. Drink {m}.",
-"D|{a} got lost: the ground floor turned out to be the 22nd floor. Drink {s}.",
-"D|The fog lifts and {a} sees the hotpot bill. Drink {s}.",
-"D|{a} dropped a fish ball in the pot and splashed everyone. Drink {m}.",
+"D|{a}, how spicy do you order: mild, medium or full Chongqing? Mild drinks {m}. Medium drinks {s}. Full Chongqing hands out {m}.",
+"D|{a}, did you get lost today? Yes: drink {s}. No: pick someone who did, they drink {s}.",
+"D|{a}, guess what tonight's dinner cost per person. The table decides: way off means you drink {s}.",
+"D|{a}, did you drop food from your chopsticks today? Yes: drink {m}. No: hand out {s}.",
 "D|{a}, name 3 things you throw in a hotpot in 5 seconds. Fail and you drink {m}.",
-"D|It's 40°C (104°F) in the 'furnace of China'. {a} cools down with {s}.",
-"G|{a} ate a whole Sichuan peppercorn without flinching. Hand out {l}.",
-"G|{a} rode the monorail straight through an apartment building and got the perfect photo. Hand out {m}.",
-"G|{a} is the hotpot boss and decides who eats what. Give {s} to two players.",
-"G|{a} found the way back without a map. Hand out {m} to whoever has the worst sense of direction.",
+"D|It's hot in Chongqing. {a} drinks {s}, then everyone takes a sip of water.",
+"G|{a}, are you the best at spicy food here? If the table agrees, hand out {l}. If not, drink {s}.",
+"G|{a}, show the best photo you took today. Table likes it: hand out {m}. Table shrugs: drink {s}.",
+"G|{a} is the hotpot boss. Pick two players: each drinks {s}.",
+"G|{a}, give {m} to the player with the worst sense of direction.",
 "G|Neon night at Hongyadong: {a} gives {s} to everyone wearing something red or yellow.",
 "R|8D city: left is right. You only drink with your 'wrong' hand. Slip up: {s}.",
 "R|Fog rule: you can't call anyone by name. Whoever does drinks {s}.",
@@ -214,23 +214,23 @@ cq:[
 "M|啤酒 · píjiǔ|Beer.",
 "M|太辣了 · tài là le|Too spicy!",
 "W|Your mouth is on fire. Water for everyone, now.",
-"W|{a} orders soy milk against the heat. Smart. Drink water.",
+"W|{a} and the player on the left take a few sips of water.",
 "W|A rest on one of the thousand staircases. Water for everyone.",
 "W|Fog bank: nothing happens. {a} and {b} drink a glass of water.",
 "W|The waiter puts down a jug of barley tea. Everyone takes a few sips of water.",
 "B|The hotpot boss is buying. {a} chooses: a tiny sip of the strongest thing on the table, or {l} of your own drink. Everyone else drums on the table."
 ],
 cd:[
-"D|{a} did absolutely nothing today, just like a panda. Drink {s} and stay slouched.",
-"D|{a} ate a rabbit head and held eye contact a bit too long. Drink {m}.",
-"D|{a} lost at mahjong to an 84-year-old grandma. Drink {m}.",
-"D|{a} had their ears cleaned at the teahouse and screamed. Drink {s}.",
+"D|{a}, did you take a nap today? Yes: drink {s}, you panda. No: hand out {s}.",
+"D|{a}, would you eat a rabbit head, the Chengdu street snack? Yes: hand out {s}. No: drink {m}.",
+"D|{a}, have you ever played mahjong? Yes: hand out {s}. Never: drink {m}.",
+"D|{a}, scream like someone is cleaning your ears in a teahouse. Too quiet? Drink {s}.",
 "D|{a}, act out a panda rolling down a slide. Refuse and you drink {m}.",
-"D|{a} ordered mapo tofu thinking it was a dessert. Drink {s}.",
-"G|{a} saw a baby panda sneeze. Best day ever. Hand out {l}.",
-"G|{a} wins the pot at mahjong. Hand out {m}.",
-"G|{a} is the tea master with the long spout. Pour {s} for two players.",
-"G|{a} changed masks so fast nobody saw it. Hand out {m}.",
+"D|{a}, name 2 Sichuan dishes. Can't? Drink {s}.",
+"G|{a}, have you seen a real panda on this trip? Yes: hand out {l}. Not yet: drink {s}.",
+"G|{a} picks any player for rock paper scissors. The winner hands out {m}.",
+"G|{a} is the tea master. Pick two players: each drinks {s}.",
+"G|{a}, pull three different faces in a row, like a Sichuan opera mask change. Table impressed: hand out {m}. Not impressed: drink {s}.",
 "G|{a} picks today's laziest player. That panda drinks {m}.",
 "R|Panda rule: when {a} slumps in their seat, everyone follows. Last one drinks {s}.",
 "R|Teahouse rule: say thanks for a pour by tapping two fingers on the table. Forgot: {s}.",
@@ -258,21 +258,21 @@ cd:[
 "W|A teahouse in People's Park. Everyone drinks water and does nothing for a moment.",
 "W|Panda nap. {a} drinks a glass of water and may skip the next tile.",
 "W|Bamboo break: everyone takes a few sips of water.",
-"W|{a} pours water for {b} with the long spout. Both drink.",
+"W|{a} pours water for {b}. Both drink it.",
 "W|After all that Sichuan pepper: water for everyone.",
 "B|The opera star challenges you. {a} chooses: a tiny sip of the strongest thing on the table, or {l} of your own drink. Pull a mask face while you do it."
 ],
 zj:[
-"D|A monkey stole {a}'s snack. Comfort yourself with {s}.",
-"D|{a} didn't dare look down on the glass bridge. Drink {m}.",
-"D|{a} started the 999 steps and was done by step 40. Drink {s}.",
-"D|The summit is in the clouds. After three hours of climbing {a} sees: nothing. Drink {m}.",
+"D|{a}, has an animal ever stolen your food? Yes: tell the story and hand out {s}. No: drink {s}.",
+"D|{a}, are you afraid of heights? Yes: drink {m} for courage. No: hand out {s}.",
+"D|{a}, how many steps did you walk today? Check your phone. Under 10,000: drink {s}. Over: hand out {s}.",
+"D|{a}, close your eyes, like a summit in the clouds, and point at someone. That player drinks {m}.",
 "D|{a}, name 3 films set in the mountains in 5 seconds. Fail and you drink {m}.",
-"D|{a} waited in line two hours for the cable car. Drink {s} to your patience.",
-"G|{a} crossed the glass bridge without screaming. Hand out {l}.",
-"G|{a} took THE photo of the floating mountains. Hand out {m}.",
-"G|{a} shared a snack with a monkey and lived. Give {s} to two players.",
-"G|{a} rode the 326-meter cliff elevator with eyes open. Hand out {m}.",
+"D|{a}, what was the longest line you stood in on this trip? Tell the table and drink {s} to your patience.",
+"G|{a}, would you walk across a glass bridge 300 meters (1,000 ft) up? Yes: hand out {l}. No way: drink {s}.",
+"G|{a}, show your best mountain or view photo. Table likes it: hand out {m}. Table shrugs: drink {s}.",
+"G|{a}, give {s} to two players of your choice.",
+"G|{a}, keep your eyes wide open for 10 seconds without blinking. Made it: hand out {m}. Blinked: drink {s}.",
 "G|{a} reached the top of Tianmen Mountain. Give {s} to everyone who took an elevator or escalator today.",
 "R|Monkey rule: hold on to your glass. If it stands loose on the table and someone shouts 'monkey!', you drink {s}.",
 "R|Fear of heights: nobody points down or says 'down'. Slip up: {s}.",
@@ -298,14 +298,14 @@ zj:[
 "M|猴子 · hóuzi|Monkey.",
 "M|再见 · zàijiàn|Goodbye.",
 "W|Viewpoint. Everyone drinks water and enjoys the view.",
-"W|{a} fills the bottles at the mountain spring. Water for everyone.",
+"W|{a} checks that every water glass is full. Then everyone drinks.",
 "W|Halfway up the 999 steps: drinks break. Water!",
 "W|The clouds close in. {a} and {b} drink a glass of water.",
 "W|Thin air at the summit. Everyone takes a few sips of water.",
 "B|The mountain spirit demands an offering. {a} chooses: a tiny sip of the strongest thing on the table, or {l} of your own drink. Everyone else makes monkey noises."
 ]};
 // type: [label, engraved character, colour class]
-const TYPES={D:['Drink','饮','','You drink'],G:['Hand out','送','g','You make others drink'],R:['Rule','令','','New rule for the whole table'],U:['Duel','斗','b','Two players, one loser'],A:['Everyone','众','g','The whole table plays'],Q:['Quiz','问','b','Answer out loud'],M:['Mandarin','说','b','Say it out loud'],W:['Water','水','b','No alcohol this turn'],B:['Baijiu boss','龙','','The big one']};
+const TYPES={D:['Your turn','饮','','Answer honestly, then drink or hand out'],G:['Hand out','送','g','You choose who drinks'],R:['Rule','令','','New rule for the whole table'],U:['Duel','斗','b','Two players, one loser'],A:['Everyone','众','g','The whole table plays'],Q:['Quiz','问','b','Answer out loud'],M:['Mandarin','说','b','Say it out loud'],W:['Water','水','b','No alcohol this turn'],B:['Baijiu boss','龙','','The big one']};
 const ORDER=['bj','cq','cd','zj'];
 const CITY={
 bj:{n:'Beijing',zh:'北京',sub:'Emperors, walls and Peking duck',g:'The Emperor',play:keizer,t:['Emperor of the night','Wall builder','Peking duck','Hutong wanderer']},
@@ -337,7 +337,7 @@ const fast=()=>Date.now()-shown<350;   // swallow accidental double taps
 function count(b,n,end){if(b.classList.contains('run'))return;b.classList.add('run');b.textContent=n;
  const iv=setInterval(()=>{if(!b.isConnected)return clearInterval(iv);n--;if(n>0){b.textContent=n;buzz(30)}else{clearInterval(iv);b.textContent=end;buzz([200,80,200]);setTimeout(()=>b.isConnected&&b.classList.remove('run'),1200)}},1000)}
 function setCity(k){document.body.dataset.city=k||''}
-const hdr=(t,r,back)=>`<div class="top"><b>${t}</b><span>${r||''}</span>${back?'<button id="prev" onclick="prev()" aria-label="Previous tile">↩</button>':''}<button onclick="quit()" aria-label="Quit">✕</button></div>`;
+const hdr=(t,r,back)=>`<div class="top"><b>${t}</b><span>${r||''}</span>${back?'<button id="prev" onclick="prev()" aria-label="Previous tile">↩\uFE0E</button>':''}<button onclick="quit()" aria-label="Quit">✕</button></div>`;
 const kk=(t)=>`<div class="k ${TYPES[t][2]}"><span>${TYPES[t][1]}</span><div>${TYPES[t][0]}<small>${TYPES[t][3]}</small></div></div>`;
 function quit(){if(confirm('Leave this game and go back to the city list?'))hub()}
 let wl;async function lock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -391,7 +391,7 @@ function card(){let [t,txt,ans]=G.deck[G.i].split('|');if(t=='B'&&S.na)txt='{a} 
   extra=`<details><summary>Show answer</summary>${esc(ans)}</details><p class="note">Wrong? Drink ${sip('s')}. Right? Hand out ${sip('s')}.</p>`}
  else body=`<p>${fill(txt,p)}</p>`;
  const old=G.rule;G.old=old;if(t=='R')G.rule=body.replace(/<\/?p>/g,'');
- if(/5 seconds/.test(txt))extra+=`<button class="tm" onclick="count(this,5,'Time!')">Start 5 second timer</button>`;
+ const sec=/(\d+) seconds/.exec(txt);if(sec)extra+=`<button class="tm" onclick="count(this,${sec[1]},'Time!')">Start ${sec[1]} second timer</button>`;
  if(/On three|count down together/i.test(txt))extra+=`<button class="tm" onclick="count(this,3,'Go!')">Count 3, 2, 1</button>`;
  G.turn=turn;S.g=G;save();
  if(t=='D'||t=='B')buzz(t=='B'?[80,60,160]:60);
