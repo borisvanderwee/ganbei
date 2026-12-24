@@ -413,7 +413,7 @@ function home(){setCity('');
  <p class="ord">${['Small sips: 1 to 3 per tile','Medium: 2 to 4 sips per tile','Big night: 3 to 6 sips per tile'][S.lvl]}</p>
  <div class="lvl">${[[8,'Quick city'],[15,'Full city']].map(([n,l])=>`<button class="tile ${per()==n?'on':''}" style="max-width:150px" onclick="S.len=${n};save();home()"><b style="letter-spacing:0">${n} tiles</b>${l}</button>`).join('')}</div>
  <label class="tog"><input type="checkbox" ${S.na?'checked':''} onchange="S.na=this.checked;save()"> Alcohol-free (a sip is a sip of water or soda)</label>
- <p class="foot">Drink responsibly. 18+. You can always skip.</p>
+ <p class="foot">Drink responsibly. 18+. You can always skip. Version 9.</p>
  <button class="btn" ${S.players.length<2?'disabled':''} id="start" onclick="lock();hub()">Deal the tiles</button>
  <button class="btn2" id="reset2" style="padding:9px;font-size:15px" onclick="reset(this)">New game (reset)</button>`)}
 function reset(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear checkmarks, saved game and decree';return}
@@ -610,7 +610,7 @@ function diceCall(){if(fast())return;const b=D.bid,n=D.d.flat().filter(v=>v==b.f
  A(NY.length>=3,'ny count');NY.forEach(c=>{const[t,x]=c.split('|');A(t=='N'&&x&&!/[{}]/.test(fill(x,'Aa')),'ny '+c)});
  S.players=sv;console.log('selftest '+(ok?'ok':'FAILED'));window.SELFTEST=ok})();
 
-if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 home();
 </script>
 </body>
