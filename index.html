@@ -426,7 +426,7 @@ function hub(){setCity('');
  ${ORDER.map(k=>`<button class="tile city" onclick="startCity('${k}')"><span class="c1">${CITY[k].zh[0]}</span><span><b>${CITY[k].n} ${CITY[k].zh}</b><small>${CITY[k].sub}</small><small>Minigame: ${CITY[k].g}</small></span>${S.done.includes(k)?'<span class="ok">✓</span>':''}</button>`).join('')}
  <button class="btn" id="route" style="margin-top:6px" onclick="startCity('bj',1)">Play the whole route</button>
  <div class="row"><button class="btn2" id="how" onclick="how()">How to play</button><button class="btn2" id="dice" onclick="diceIntro()">Bonus: liar's dice</button></div>
- ${S.done.length||S.decree?`<button class="btn2" style="padding:9px;font-size:15px" onclick="if(confirm('Clear all checkmarks and the decree?')){S.done=[];S.decree='';S.g=null;save();hub()}">Start a new trip</button>`:''}
+ <button class="btn2" id="reset" style="padding:9px;font-size:15px" onclick="if(confirm('Start a new game? This clears the checkmarks, the saved game and the decree. Players stay.')){S.done=[];S.decree='';S.g=null;turn=0;save();hub()}">New game (reset)</button>
  <p class="foot">${S.na?'Alcohol-free mode is on. ':''}${S.players.length} players, ${['easy','normal','ganbei'][S.lvl]}</p>`)}
 
 function how(){show(`<div class="top"><b>How to play</b><button onclick="hub()" aria-label="Close">✕</button></div>
