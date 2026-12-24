@@ -414,7 +414,10 @@ function home(){setCity('');
  <div class="lvl">${[[8,'Quick city'],[15,'Full city']].map(([n,l])=>`<button class="tile ${per()==n?'on':''}" style="max-width:150px" onclick="S.len=${n};save();home()"><b style="letter-spacing:0">${n} tiles</b>${l}</button>`).join('')}</div>
  <label class="tog"><input type="checkbox" ${S.na?'checked':''} onchange="S.na=this.checked;save()"> Alcohol-free (a sip is a sip of water or soda)</label>
  <p class="foot">Drink responsibly. 18+. You can always skip.</p>
- <button class="btn" ${S.players.length<2?'disabled':''} id="start" onclick="lock();hub()">Deal the tiles</button>`)}
+ <button class="btn" ${S.players.length<2?'disabled':''} id="start" onclick="lock();hub()">Deal the tiles</button>
+ <button class="btn2" id="reset2" style="padding:9px;font-size:15px" onclick="reset(this)">New game (reset)</button>`)}
+function reset(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear checkmarks, saved game and decree';return}
+ S.done=[];S.decree='';S.g=null;turn=0;save();(b.id=='reset'?hub:home)()}
 function add(e){e.preventDefault();const v=$('#nm').value.trim();
  if(v&&S.players.length<10&&!S.players.includes(v)){S.players.push(v);save()}home();$('#nm').focus()}
 function rm(i){S.players.splice(i,1);save();home()}
@@ -426,7 +429,7 @@ function hub(){setCity('');
  ${ORDER.map(k=>`<button class="tile city" onclick="startCity('${k}')"><span class="c1">${CITY[k].zh[0]}</span><span><b>${CITY[k].n} ${CITY[k].zh}</b><small>${CITY[k].sub}</small><small>Minigame: ${CITY[k].g}</small></span>${S.done.includes(k)?'<span class="ok">✓</span>':''}</button>`).join('')}
  <button class="btn" id="route" style="margin-top:6px" onclick="startCity('bj',1)">Play the whole route</button>
  <div class="row"><button class="btn2" id="how" onclick="how()">How to play</button><button class="btn2" id="dice" onclick="diceIntro()">Bonus: liar's dice</button></div>
- <button class="btn2" id="reset" style="padding:9px;font-size:15px" onclick="if(confirm('Start a new game? This clears the checkmarks, the saved game and the decree. Players stay.')){S.done=[];S.decree='';S.g=null;turn=0;save();hub()}">New game (reset)</button>
+ <button class="btn2" id="reset" style="padding:9px;font-size:15px" onclick="reset(this)">New game (reset)</button>
  <p class="foot">${S.na?'Alcohol-free mode is on. ':''}${S.players.length} players, ${['easy','normal','ganbei'][S.lvl]}</p>`)}
 
 function how(){show(`<div class="top"><b>How to play</b><button onclick="hub()" aria-label="Close">✕</button></div>
